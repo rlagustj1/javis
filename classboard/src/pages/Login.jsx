@@ -36,63 +36,67 @@ export default function Login() {
     };
 
     return (
-        <div className="min-h-screen w-full flex items-center justify-center bg-[#F8FAFC] p-6">
-            <div className="apple-card w-full max-w-[440px] p-10 md:p-12">
+        <div className="min-h-screen w-full flex items-center justify-center bg-[#0F172A] p-6 transition-colors duration-500">
+            <div className="apple-card w-full max-w-[440px] p-10 md:p-12 bg-[#1E293B] border-slate-700/50 shadow-2xl shadow-black/50 overflow-hidden relative">
+
+                {/* Background Sparkle Effect */}
+                <div className="absolute -top-24 -right-24 w-48 h-48 bg-indigo-600/10 rounded-full blur-3xl"></div>
+                <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-indigo-600/10 rounded-full blur-3xl"></div>
 
                 {/* Branding */}
-                <div className="flex flex-col items-center mb-10 text-center">
-                    <div className="w-16 h-16 bg-indigo-600 rounded-[20px] flex items-center justify-center text-white mb-6 shadow-xl shadow-indigo-500/20">
+                <div className="flex flex-col items-center mb-10 text-center relative z-10">
+                    <div className="w-16 h-16 bg-indigo-600 rounded-[20px] flex items-center justify-center text-white mb-6 shadow-xl shadow-indigo-500/30">
                         <Sparkles size={32} />
                     </div>
-                    <h1 className="text-3xl font-black text-slate-900 tracking-tight mb-2">
+                    <h1 className="text-3xl font-black text-white tracking-tight mb-2">
                         {isLogin ? '반갑습니다' : '시작하기'}
                     </h1>
-                    <p className="text-slate-500 font-medium">ClassBoard와 함께하는 학급 생활</p>
+                    <p className="text-slate-400 font-medium text-sm">ClassBoard 통합 로그인</p>
                 </div>
 
                 {error && (
-                    <div className="mb-8 p-4 bg-rose-50 text-rose-600 rounded-2xl text-xs font-bold border border-rose-100 flex items-center gap-3 animate-fade-in-up">
+                    <div className="mb-8 p-4 bg-rose-900/30 text-rose-300 rounded-2xl text-xs font-bold border border-rose-800/50 flex items-center gap-3 animate-fade-in-up relative z-10">
                         <AlertCircle size={18} />
                         {error}
                     </div>
                 )}
 
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <form onSubmit={handleSubmit} className="space-y-5 relative z-10">
                     {!isLogin && (
                         <div>
-                            <label className="block text-xs font-black text-slate-400 uppercase tracking-widest mb-2 pl-1">Name</label>
+                            <label className="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 pl-1">Name / 성함</label>
                             <input
                                 type="text"
                                 required
                                 value={formData.name}
                                 onChange={e => setFormData({ ...formData, name: e.target.value })}
-                                className="w-full px-5 py-3.5 rounded-2xl bg-slate-50 border border-slate-200/60 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all font-medium text-slate-800"
-                                placeholder="성함"
+                                className="w-full px-5 py-3.5 rounded-2xl bg-[#0F172A] border border-slate-700/50 focus:bg-[#0F172A] focus:outline-none focus:ring-4 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium text-white placeholder-slate-600"
+                                placeholder="성함을 입력하세요"
                             />
                         </div>
                     )}
 
                     <div>
-                        <label className="block text-xs font-black text-slate-400 uppercase tracking-widest mb-2 pl-1">Email</label>
+                        <label className="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 pl-1">Email / 이메일</label>
                         <input
                             type="email"
                             required
                             value={formData.email}
                             onChange={e => setFormData({ ...formData, email: e.target.value })}
-                            className="w-full px-5 py-3.5 rounded-2xl bg-slate-50 border border-slate-200/60 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all font-medium text-slate-800"
-                            placeholder="example@school.com"
+                            className="w-full px-5 py-3.5 rounded-2xl bg-[#0F172A] border border-slate-700/50 focus:bg-[#0F172A] focus:outline-none focus:ring-4 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium text-white placeholder-slate-600"
+                            placeholder="student@school.com"
                         />
                     </div>
 
                     <div>
-                        <label className="block text-xs font-black text-slate-400 uppercase tracking-widest mb-2 pl-1">Password</label>
+                        <label className="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 pl-1">Password / 비밀번호</label>
                         <input
                             type="password"
                             required
                             minLength={4}
                             value={formData.password}
                             onChange={e => setFormData({ ...formData, password: e.target.value })}
-                            className="w-full px-5 py-3.5 rounded-2xl bg-slate-50 border border-slate-200/60 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all font-medium text-slate-800"
+                            className="w-full px-5 py-3.5 rounded-2xl bg-[#0F172A] border border-slate-700/50 focus:bg-[#0F172A] focus:outline-none focus:ring-4 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium text-white placeholder-slate-600"
                             placeholder="••••••••"
                         />
                     </div>
@@ -100,26 +104,26 @@ export default function Login() {
                     <button
                         type="submit"
                         disabled={loading}
-                        className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-300 text-white font-black py-4 rounded-2xl shadow-xl shadow-indigo-500/20 hover:shadow-indigo-500/40 hover:-translate-y-1 transition-all flex items-center justify-center gap-2 active:scale-95 mt-4"
+                        className="w-full bg-indigo-600 hover:bg-indigo-500 disabled:bg-indigo-800 text-white font-black py-4 rounded-2xl shadow-xl shadow-indigo-600/20 hover:shadow-indigo-600/40 hover:-translate-y-1 transition-all flex items-center justify-center gap-2 active:scale-95 mt-4 group"
                     >
                         {loading ? (
                             <span className="w-6 h-6 border-3 border-white/30 border-t-white rounded-full animate-spin" />
                         ) : isLogin ? (
-                            <><LogIn size={20} /> 로그인</>
+                            <><LogIn size={20} className="group-hover:translate-x-0.5 transition-transform" /> 로그인</>
                         ) : (
-                            <><UserPlus size={20} /> 계정 만들기</>
+                            <><UserPlus size={20} className="group-hover:-translate-y-0.5 transition-transform" /> 계정 만들기</>
                         )}
                     </button>
                 </form>
 
-                <div className="mt-10 pt-8 border-t border-slate-100 text-center">
-                    <p className="text-sm font-medium text-slate-400 mb-3">
+                <div className="mt-10 pt-8 border-t border-slate-700/50 text-center relative z-10">
+                    <p className="text-sm font-medium text-slate-500 mb-3">
                         {isLogin ? "아직 계정이 없으신가요?" : "이미 계정이 있으신가요?"}
                     </p>
                     <button
                         type="button"
                         onClick={() => { setIsLogin(!isLogin); setError(''); }}
-                        className="text-indigo-600 font-black hover:text-indigo-800 transition"
+                        className="text-indigo-400 font-black hover:text-white transition-colors duration-200"
                     >
                         {isLogin ? "무료로 회원가입 시작하기" : "기존 계정으로 로그인"}
                     </button>
