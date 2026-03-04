@@ -14,16 +14,8 @@
   --color-accent-600: #6366f1;
 }
 
+/* Force Dark Mode Theme Values */
 :root {
-  --bg-main: #f8fafc;
-  --text-main: #1e293b;
-  --card-bg: white;
-  --card-border: rgba(226, 232, 240, 0.6);
-  --glass-bg: rgba(255, 255, 255, 0.7);
-  --nav-bg: rgba(255, 255, 255, 0.8);
-}
-
-.dark {
   --bg-main: #0f172a;
   /* Slate 900 */
   --text-main: #f1f5f9;
@@ -43,7 +35,6 @@ body {
   min-height: 100vh;
   background-color: var(--bg-main);
   color: var(--text-main);
-  transition: background-color 0.3s ease, color 0.3s ease;
   overflow-x: hidden;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
@@ -60,20 +51,15 @@ body {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--card-border);
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
 }
 
 .apple-card {
   background-color: var(--card-bg);
   border-radius: 24px;
   border: 1px solid var(--card-border);
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Bento Item Specifics for Dark Mode */
-.dark .apple-card:not(.bg-indigo-600) {
   box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .animate-fade-in-up {
@@ -92,19 +78,19 @@ body {
   }
 }
 
-/* FullCalendar Dark Mode Integration */
-.dark .fc {
+/* FullCalendar Dark Styles Force */
+.fc {
   --fc-border-color: rgba(51, 65, 85, 0.5);
   --fc-page-bg-color: transparent;
   --fc-neutral-bg-color: rgba(30, 41, 59, 0.5);
   --fc-list-event-hover-bg-color: rgba(51, 65, 85, 0.3);
 }
 
-.dark .fc-col-header-cell {
+.fc-col-header-cell {
   background: rgba(30, 41, 59, 0.8);
   color: #94a3b8;
 }
 
-.dark .fc-daygrid-day-number {
+.fc-daygrid-day-number {
   color: #f1f5f9;
 }
