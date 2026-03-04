@@ -3,7 +3,9 @@ import axios from 'axios';
 // Get base URL for requests.
 // In dev: localhost:8000
 // In prod: current origin + /api
-const baseURL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
+// In prod: should use current origin
+const baseURL = import.meta.env.VITE_API_URL || '/api';
+
 
 const api = axios.create({
     baseURL,
