@@ -29,4 +29,74 @@ async def init_db():
                 reminded_d1 INTEGER DEFAULT 0
             )
         """)
+
+        # ── ClassBoard 테이블 ──────────────────────────────────
+        await db.execute("""
+            CREATE TABLE IF NOT EXISTS cb_users (
+                id            INTEGER PRIMARY KEY AUTOINCREMENT,
+                email         TEXT    NOT NULL UNIQUE,
+                password_hash TEXT    NOT NULL,
+                name          TEXT    NOT NULL,
+                role          TEXT    NOT NULL DEFAULT 'student',
+                created_at    TEXT    NOT NULL
+            )
+        """)
+
+        await db.execute("""
+            CREATE TABLE IF NOT EXISTS cb_events (
+                id          INTEGER PRIMARY KEY AUTOINCREMENT,
+                title       TEXT    NOT NULL,
+                description TEXT    DEFAULT '',
+                category    TEXT    NOT NULL DEFAULT '기타',
+                start_date  TEXT    NOT NULL,
+                end_date    TEXT,
+                created_by  INTEGER,
+                created_at  TEXT    NOT NULL,
+                FOREIGN KEY (created_by) REFERENCES cb_users(id)
+            )
+        """)
+
+        await db.execute("""
+            CREATE TABLE IF NOT EXISTS cb_suggestions (
+                id         INTEGER PRIMARY KEY AUTOINCREMENT,
+                content    TEXT    NOT NULL,
+                status     TEXT    NOT NULL DEFAULT 'pending',
+                created_at TEXT    NOT NULL
+            )
+        """)
+
+        await db.execute("""
+            CREATE TABLE IF NOT EXISTS cb_materials (
+                id          INTEGER PRIMARY KEY AUTOINCREMENT,
+                subject     TEXT    NOT NULL,
+                file_name   TEXT    NOT NULL,
+                file_path   TEXT    NOT NULL,
+                uploaded_by INTEGER,
+                uploaded_at TEXT    NOT NULL,
+                FOREIGN KEY (uploaded_by) REFERENCES cb_users(id)
+            )
+        """)
+
+        await db.execute("""
+            CREATE TABLE IF NOT EXISTS cb_exams (
+                id        INTEGER PRIMARY KEY AUTOINCREMENT,
+                exam_type TEXT    NOT NULL,
+                exam_date TEXT    NOT NULL,
+                title     TEXT    DEFAULT ''
+            )
+        """)
+
+        await db.execute("""
+            CREATE TABLE IF NOT EXISTS cb_announcements (
+                id         INTEGER PRIMARY KEY AUTOINCREMENT,
+                title      TEXT    NOT NULL,
+                content    TEXT    NOT NULL,
+                priority   TEXT    NOT NULL DEFAULT 'normal',
+                created_by INTEGER,
+                expires_at TEXT,
+                created_at TEXT    NOT NULL,
+                FOREIGN KEY (created_by) REFERENCES cb_users(id)
+            )
+        """)
+
         await db.commit()
