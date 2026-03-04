@@ -1,6 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';
-import ProtectedRoute from './components/ProtectedRoute';
+// import ProtectedRoute from './components/ProtectedRoute'; // Disabled for now to make it public
 
 import Login from './pages/Login';
 import Home from './pages/Home';
@@ -13,14 +13,12 @@ function App() {
     <Routes>
       <Route path="/login" element={<Login />} />
 
-      {/* Protected Layout Routes */}
-      <Route element={<ProtectedRoute />}>
-        <Route element={<Layout />}>
-          <Route path="/" element={<Home />} />
-          <Route path="/calendar" element={<CalendarView />} />
-          <Route path="/materials" element={<MaterialsView />} />
-          <Route path="/suggestions" element={<SuggestionsView />} />
-        </Route>
+      {/* Public Layout Routes - Anyone can view */}
+      <Route element={<Layout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/calendar" element={<CalendarView />} />
+        <Route path="/materials" element={<MaterialsView />} />
+        <Route path="/suggestions" element={<SuggestionsView />} />
       </Route>
     </Routes>
   );

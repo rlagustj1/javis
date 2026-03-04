@@ -19,7 +19,12 @@ body {
   padding: 0;
   width: 100%;
   min-height: 100vh;
-  @apply bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100;
+  /* Dark theme by default to match the requested image */
+  background-color: #0f172a;
+  /* Slate 900 */
+  color: #f8fafc;
+  /* Slate 50 */
+  overflow-x: hidden;
 }
 
 #root {
@@ -31,5 +36,57 @@ body {
 
 /* Glassmorphism utils */
 .glass {
-  @apply bg-white/70 dark:bg-slate-800/80 backdrop-blur-xl border border-white/40 dark:border-slate-700/50 shadow-xl;
+  background: rgba(30, 41, 59, 0.7);
+  /* Slate 800 with opacity */
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Calendar Custom Styles */
+.fc {
+  --fc-border-color: rgba(51, 65, 85, 0.5);
+  --fc-button-bg-color: transparent;
+  --fc-button-border-color: rgba(51, 65, 85, 0.8);
+  --fc-button-hover-bg-color: rgba(51, 65, 85, 0.5);
+  --fc-button-active-bg-color: #3b82f6;
+  --fc-page-bg-color: transparent;
+}
+
+.fc-theme-standard td,
+.fc-theme-standard th {
+  border: 1px solid rgba(51, 65, 85, 0.3) !important;
+}
+
+.fc-daygrid-day-number {
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 8px !important;
+}
+
+.fc-col-header-cell {
+  background: rgba(15, 23, 42, 0.5);
+  padding: 12px 0 !important;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
 }

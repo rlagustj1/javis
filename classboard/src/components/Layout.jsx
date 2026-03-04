@@ -58,19 +58,33 @@ export default function Layout() {
                 </div>
 
                 <div className="flex items-center gap-4">
-                    <div className="hidden md:flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300 font-medium">
-                        <User size={16} />
-                        {user?.name || '학생'}
-                        {user?.role === 'admin' && <span className="px-2 py-0.5 ml-2 bg-rose-100 text-rose-700 rounded-full text-xs font-bold">Admin</span>}
-                    </div>
-                    <button
-                        onClick={handleLogout}
-                        className="p-2 rounded-full hover:bg-slate-200 text-slate-500 hover:text-rose-600 dark:hover:bg-slate-700 transition flex gap-2 items-center text-sm font-semibold"
-                        title="로그아웃"
-                    >
-                        <LogOut size={18} />
-                        <span className="hidden sm:inline">로그아웃</span>
-                    </button>
+                    {user ? (
+                        <>
+                            <div className="hidden md:flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300 font-medium mr-2">
+                                <div className="p-1.5 bg-blue-100 dark:bg-slate-800 rounded-full">
+                                    <User size={16} className="text-blue-600 dark:text-blue-400" />
+                                </div>
+                                <span className="font-bold">{user.name}</span>
+                                {user.role === 'admin' && (
+                                    <span className="px-2.5 py-0.5 bg-rose-500 text-white text-[10px] font-black uppercase rounded-md tracking-tighter">Admin</span>
+                                )}
+                            </div>
+                            <button
+                                onClick={handleLogout}
+                                className="group flex items-center gap-2 px-4 py-2 text-sm font-bold text-slate-600 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 transition-all border border-transparent hover:border-rose-200 dark:hover:border-rose-900/50 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-950/20"
+                            >
+                                <LogOut size={16} className="group-hover:-translate-x-0.5 transition-transform" />
+                                <span>로그아웃</span>
+                            </button>
+                        </>
+                    ) : (
+                        <Link
+                            to="/login"
+                            className="bg-slate-900 dark:bg-blue-600 hover:bg-slate-800 dark:hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-lg shadow-black/5 dark:shadow-blue-500/20 transition-all transform hover:-translate-y-0.5 active:scale-95"
+                        >
+                            로그인
+                        </Link>
+                    )}
                 </div>
             </nav>
 
