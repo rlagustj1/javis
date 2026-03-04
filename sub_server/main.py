@@ -78,11 +78,18 @@ async def root():
 _CLASSBOARD_DIST = Path(__file__).resolve().parent.parent / "classboard" / "dist"
 
 if _CLASSBOARD_DIST.exists():
-    # 정적 에셋 (JS, CSS, 이미지 등)
+    # 정적 에셋 (JS, CSS, 이미지 등) - 프론트엔드가 /assets/xxx 로 요청함
     app.mount(
         "/classboard/assets",
         StaticFiles(directory=str(_CLASSBOARD_DIST / "assets")),
         name="classboard-assets",
+    )
+    # vite.config.js에서 base: '/classboard/' 로 설정했으므로 JS/CSS 요청은 /classboard/assets/... 로 들어옴.
+    # 하지만 VITE_xxx.svg 같은 최상위 리소스는 종종 루트 경로(/)에 직접 맞물리는 경우가 있어서 추가 매핑.
+    app.mount(
+        "/assets",
+        StaticFiles(directory=str(_CLASSBOARD_DIST / "assets")),
+        name="root-assets",
     )
 
     @app.get("/classboard/{full_path:path}", tags=["ClassBoard Frontend"])
