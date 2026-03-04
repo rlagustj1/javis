@@ -11,6 +11,7 @@
   --color-primary-700: #1d4ed8;
   --color-primary-800: #1e40af;
   --color-primary-900: #1e3a8a;
+  --color-accent-600: #6366f1;
 }
 
 html,
@@ -19,12 +20,10 @@ body {
   padding: 0;
   width: 100%;
   min-height: 100vh;
-  /* Dark theme by default to match the requested image */
-  background-color: #0f172a;
-  /* Slate 900 */
-  color: #f8fafc;
-  /* Slate 50 */
+  background-color: #f8fafc;
+  color: #1e293b;
   overflow-x: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 #root {
@@ -34,59 +33,36 @@ body {
   flex-direction: column;
 }
 
-/* Glassmorphism utils */
 .glass {
-  background: rgba(30, 41, 59, 0.7);
-  /* Slate 800 with opacity */
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -2px rgba(0, 0, 0, 0.02);
+}
+
+.apple-card {
+  background-color: white;
+  border-radius: 24px;
+  border: 1px solid rgba(226, 232, 240, 0.6);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 0.6s ease-out forwards;
+  animation: fadeInUp 0.5s ease-out forwards;
 }
 
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(12px);
   }
 
   to {
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-/* Calendar Custom Styles */
-.fc {
-  --fc-border-color: rgba(51, 65, 85, 0.5);
-  --fc-button-bg-color: transparent;
-  --fc-button-border-color: rgba(51, 65, 85, 0.8);
-  --fc-button-hover-bg-color: rgba(51, 65, 85, 0.5);
-  --fc-button-active-bg-color: #3b82f6;
-  --fc-page-bg-color: transparent;
-}
-
-.fc-theme-standard td,
-.fc-theme-standard th {
-  border: 1px solid rgba(51, 65, 85, 0.3) !important;
-}
-
-.fc-daygrid-day-number {
-  font-size: 0.875rem;
-  font-weight: 600;
-  padding: 8px !important;
-}
-
-.fc-col-header-cell {
-  background: rgba(15, 23, 42, 0.5);
-  padding: 12px 0 !important;
-  font-size: 0.75rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #94a3b8;
 }
