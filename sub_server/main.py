@@ -12,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from db.database import init_db
-from routers import status, files, schedule, search, send
+from routers import status, files, schedule, search, send, notion
 
 
 @asynccontextmanager
@@ -49,6 +49,7 @@ app.include_router(files.router)
 app.include_router(schedule.router)
 app.include_router(search.router)
 app.include_router(send.router)
+app.include_router(notion.router)
 
 
 @app.get("/", tags=["Root"])

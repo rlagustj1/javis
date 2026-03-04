@@ -22,6 +22,10 @@ class ToolRouter:
         "web_search":    ("POST", "/web_search"),
         "send_file":     ("POST", "/send_file"),
         "status":        ("GET",  "/status"),
+        # Notion (서브컴 실행)
+        "write_notion":  ("POST", "/write_notion"),
+        "read_notion":   ("POST", "/read_notion"),
+        "list_notion":   ("GET",  "/list_notion"),
     }
 
     def __init__(self, sub_server_url: str):

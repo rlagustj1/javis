@@ -113,3 +113,36 @@ class StatusResponse(BaseModel):
     disk_total_gb: float = 0
     disk_free_gb: float = 0
     disk_usage_percent: float = 0
+
+
+# ── Notion 관련 ────────────────────────────────────────────
+class NotionWriteRequest(BaseModel):
+    title: str = Field(..., description="페이지 제목")
+    content: str = Field(..., description="마크다운 형식의 본문 내용")
+    parent_page_id: Optional[str] = Field(None, description="상위 페이지 ID (없으면 기본값)")
+
+
+class NotionWriteResponse(BaseResponse):
+    page_id: str = ""
+    url: str = ""
+    title: str = ""
+
+
+class NotionReadRequest(BaseModel):
+    page_id: str = Field(..., description="읽을 Notion 페이지 ID")
+
+
+class NotionReadResponse(BaseResponse):
+    title: str = ""
+    content: str = ""
+    url: str = ""
+
+
+class NotionPageItem(BaseModel):
+    id: str
+    title: str
+    created: str = ""
+
+
+class NotionListResponse(BaseResponse):
+    pages: list[NotionPageItem] = []
