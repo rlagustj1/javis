@@ -2,7 +2,8 @@ import { Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
 import { LogOut, Calendar, Home, FileText, MessageSquare, Menu, User, Sparkles } from 'lucide-react';
 import { useAuthStore } from '../store/authStore';
 import clsx from 'clsx';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+
 
 const navItems = [
     { path: '/', label: '홈', icon: Home },
