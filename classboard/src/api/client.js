@@ -1,11 +1,8 @@
 import axios from 'axios';
 
 // Get base URL for requests.
-// In dev: localhost:8000
-// In prod: current origin + /api
-// In prod: should use current origin
-const baseURL = import.meta.env.VITE_API_URL || '/api';
-
+// Ensure dynamic detection for cross-device support (subcom vs maincom)
+const baseURL = import.meta.env.VITE_API_URL || (typeof window !== 'undefined' ? `${window.location.protocol}//${window.location.hostname}:8000/api` : '/api');
 
 const api = axios.create({
     baseURL,
