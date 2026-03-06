@@ -9,16 +9,27 @@ from models.schemas import ScheduleItem, ReminderItem
 
 
 async def add_schedule(title: str, due_date: str, description: str = "") -> dict:
-    """일정을 추가한다."""
+    """일정을 추가한다. schedules + cb_events 양쪽에 저장하여 웹에서도 보이게 한다."""
     db = await get_db()
     try:
         now = datetime.now().isoformat()
+
+        # 1) 기존 schedules 테이블 (디스코드 봇 리마인드, 대시보드용)
         cursor = await db.execute(
             "INSERT INTO schedules (title, due_date, description, created_at) VALUES (?, ?, ?, ?)",
             (title, due_date, description, now),
         )
+        schedule_id = cursor.lastrowid
+
+        # 2) ClassBoard cb_events 테이블 (웹사이트 캘린더용)
+        await db.execute(
+            """INSERT INTO cb_events (title, description, category, start_date, end_date, created_by, created_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?)""",
+            (title, description, "학사일정", due_date, None, None, now),
+        )
+
         await db.commit()
-        return {"id": cursor.lastrowid, "title": title}
+        return {"id": schedule_id, "title": title}
     finally:
         await db.close()
 
@@ -114,11 +125,24 @@ async def get_reminders() -> list[ReminderItem]:
 
 
 async def delete_schedule(schedule_id: int) -> bool:
-    """일정을 삭제한다."""
+    """일정을 삭제한다. cb_events에서도 같은 제목의 일정을 제거한다."""
     db = await get_db()
     try:
+        # 삭제 전에 제목을 조회하여 cb_events에서도 정리
+        row = await db.execute("SELECT title, due_date FROM schedules WHERE id = ?", (schedule_id,))
+        schedule = await row.fetchone()
+
         cursor = await db.execute("DELETE FROM schedules WHERE id = ?", (schedule_id,))
+
+        # cb_events에서도 동일 제목+날짜 일정 삭제
+        if schedule:
+            await db.execute(
+                "DELETE FROM cb_events WHERE title = ? AND start_date = ?",
+                (schedule["title"], schedule["due_date"]),
+            )
+
         await db.commit()
         return cursor.rowcount > 0
     finally:
         await db.close()
+
