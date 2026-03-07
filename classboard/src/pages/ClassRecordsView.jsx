@@ -4,7 +4,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import mermaid from 'mermaid';
 import client from '../api/client';
-import useAuthStore from '../store/authStore';
+import { useAuthStore } from '../store/authStore';
 
 export default function ClassRecordsView() {
     const { user } = useAuthStore();
@@ -126,7 +126,7 @@ export default function ClassRecordsView() {
                             <div className="text-xs text-gray-500 mt-1 flex justify-between items-center">
                                 <span>{new Date(r.created_at).toLocaleDateString()}</span>
                                 <span className={`px-2 py-0.5 rounded-full text-[10px] font-medium ${r.status === '완료' ? 'bg-green-100 text-green-700' :
-                                        r.status === '분석중' ? 'bg-yellow-100 text-yellow-700' : 'bg-red-100 text-red-700'
+                                    r.status === '분석중' ? 'bg-yellow-100 text-yellow-700' : 'bg-red-100 text-red-700'
                                     }`}>
                                     {r.status}
                                 </span>
