@@ -10,8 +10,7 @@ from models.schemas import ScheduleItem, ReminderItem
 
 async def add_schedule(title: str, due_date: str, description: str = "") -> dict:
     """일정을 추가한다. schedules + cb_events 양쪽에 저장하여 웹에서도 보이게 한다."""
-    db = await get_db()
-    try:
+    async with get_db() as db:
         now = datetime.now().isoformat()
 
         # 1) 기존 schedules 테이블 (디스코드 봇 리마인드, 대시보드용)
@@ -30,14 +29,11 @@ async def add_schedule(title: str, due_date: str, description: str = "") -> dict
 
         await db.commit()
         return {"id": schedule_id, "title": title}
-    finally:
-        await db.close()
 
 
 async def get_schedules() -> list[ScheduleItem]:
     """모든 일정을 반환한다."""
-    db = await get_db()
-    try:
+    async with get_db() as db:
         cursor = await db.execute("SELECT * FROM schedules ORDER BY due_date ASC")
         rows = await cursor.fetchall()
         today = date.today()
@@ -59,14 +55,11 @@ async def get_schedules() -> list[ScheduleItem]:
                 d_day=d_day,
             ))
         return items
-    finally:
-        await db.close()
 
 
 async def get_reminders() -> list[ReminderItem]:
     """D-7, D-3, D-1에 해당하는 리마인드 대상을 반환한다."""
-    db = await get_db()
-    try:
+    async with get_db() as db:
         cursor = await db.execute("SELECT * FROM schedules ORDER BY due_date ASC")
         rows = await cursor.fetchall()
         today = date.today()
@@ -112,22 +105,21 @@ async def get_reminders() -> list[ReminderItem]:
                     d_day=d_day,
                     urgency=urgency,
                 ))
-                # 현재 단계 알림 완료 표시
-                await db.execute(
-                    f"UPDATE schedules SET {reminder_col} = 1 WHERE id = ?",
-                    (row["id"],),
-                )
+                # 현재 단계 알림 완료 표시 (안전한 명시적 쿼리 사용)
+                if reminder_col == "reminded_d1":
+                    await db.execute("UPDATE schedules SET reminded_d1 = 1 WHERE id = ?", (row["id"],))
+                elif reminder_col == "reminded_d3":
+                    await db.execute("UPDATE schedules SET reminded_d3 = 1 WHERE id = ?", (row["id"],))
+                elif reminder_col == "reminded_d7":
+                    await db.execute("UPDATE schedules SET reminded_d7 = 1 WHERE id = ?", (row["id"],))
 
         await db.commit()
         return reminders
-    finally:
-        await db.close()
 
 
 async def delete_schedule(schedule_id: int) -> bool:
     """일정을 삭제한다. cb_events에서도 같은 제목의 일정을 제거한다."""
-    db = await get_db()
-    try:
+    async with get_db() as db:
         # 삭제 전에 제목을 조회하여 cb_events에서도 정리
         row = await db.execute("SELECT title, due_date FROM schedules WHERE id = ?", (schedule_id,))
         schedule = await row.fetchone()
@@ -143,6 +135,4 @@ async def delete_schedule(schedule_id: int) -> bool:
 
         await db.commit()
         return cursor.rowcount > 0
-    finally:
-        await db.close()
 

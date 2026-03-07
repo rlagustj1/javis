@@ -38,12 +38,17 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# CORS 설정 (메인 랩탑에서의 접근 허용)
+# CORS 설정 (메인 랩탑 및 로컬 개발 환경에서의 접근 허용)
+ALLOWED_ORIGINS = [
+    "http://localhost:5173",         # Vite 로컬 개발 서버
+    "http://localhost:8000",         # 프로덕션 (자기 자신, 포트 8000 기준)
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
-    allow_methods=["*"],
+    allow_methods=["GET", "POST", "PUT", "DELETE"],
     allow_headers=["*"],
 )
 

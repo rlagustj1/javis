@@ -54,8 +54,7 @@ async def save_material(subject: str, file_name: str, file_bytes: bytes, user_id
 
     dest.write_bytes(file_bytes)
 
-    db = await get_db()
-    try:
+    async with get_db() as db:
         now = datetime.now().isoformat()
         cursor = await db.execute(
             "INSERT INTO cb_materials (subject, file_name, file_path, uploaded_by, uploaded_at) VALUES (?, ?, ?, ?, ?)",
@@ -66,13 +65,10 @@ async def save_material(subject: str, file_name: str, file_bytes: bytes, user_id
             id=cursor.lastrowid, subject=subject, file_name=dest.name,
             uploaded_by=user_id, uploaded_at=now,
         )
-    finally:
-        await db.close()
 
 
 async def get_materials(subject: str | None = None) -> list[MaterialResponse]:
-    db = await get_db()
-    try:
+    async with get_db() as db:
         if subject:
             cursor = await db.execute(
                 "SELECT * FROM cb_materials WHERE subject = ? ORDER BY uploaded_at DESC", (subject,)
@@ -87,26 +83,20 @@ async def get_materials(subject: str | None = None) -> list[MaterialResponse]:
             )
             for r in rows
         ]
-    finally:
-        await db.close()
 
 
 async def get_material_path(material_id: int) -> Path | None:
-    db = await get_db()
-    try:
+    async with get_db() as db:
         cursor = await db.execute("SELECT file_path FROM cb_materials WHERE id = ?", (material_id,))
         row = await cursor.fetchone()
         if not row:
             return None
         p = Path(row["file_path"])
         return p if p.exists() else None
-    finally:
-        await db.close()
 
 
 async def delete_material(material_id: int) -> bool:
-    db = await get_db()
-    try:
+    async with get_db() as db:
         cursor = await db.execute("SELECT file_path FROM cb_materials WHERE id = ?", (material_id,))
         row = await cursor.fetchone()
         if not row:
@@ -120,5 +110,3 @@ async def delete_material(material_id: int) -> bool:
         await db.execute("DELETE FROM cb_materials WHERE id = ?", (material_id,))
         await db.commit()
         return True
-    finally:
-        await db.close()

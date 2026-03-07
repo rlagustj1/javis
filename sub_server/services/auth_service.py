@@ -3,7 +3,7 @@ ClassBoard - 인증 서비스
 JWT 기반 로그인/회원가입 + RBAC 권한 관리
 """
 import os
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Optional
 from pathlib import Path
 
@@ -20,7 +20,10 @@ from models.classboard_schemas import UserInfo
 load_dotenv(Path(__file__).resolve().parent.parent.parent / ".env")
 
 # ── 설정 ──────────────────────────────────────────────────
-JWT_SECRET = os.getenv("CLASSBOARD_JWT_SECRET", "classboard-default-secret-change-me")
+JWT_SECRET = os.getenv("CLASSBOARD_JWT_SECRET")
+if not JWT_SECRET:
+    raise RuntimeError("❌ CLASSBOARD_JWT_SECRET 환경 변수를 반드시 설정하세요!")
+
 JWT_ALGORITHM = "HS256"
 JWT_EXPIRE_HOURS = 24 * 7  # 7일
 
@@ -50,15 +53,14 @@ def verify_password(plain: str, hashed: str) -> bool:
 
 
 def create_access_token(user_id: int, role: str) -> str:
-    expire = datetime.utcnow() + timedelta(hours=JWT_EXPIRE_HOURS)
+    expire = datetime.now(timezone.utc) + timedelta(hours=JWT_EXPIRE_HOURS)
     payload = {"sub": str(user_id), "role": role, "exp": expire}
     return jwt.encode(payload, JWT_SECRET, algorithm=JWT_ALGORITHM)
 
 
 # ── 회원가입 ──────────────────────────────────────────────
 async def register(email: str, password: str, name: str) -> dict:
-    db = await get_db()
-    try:
+    async with get_db() as db:
         # 중복 체크
         cursor = await db.execute("SELECT id FROM cb_users WHERE email = ?", (email,))
         if await cursor.fetchone():
@@ -83,14 +85,11 @@ async def register(email: str, password: str, name: str) -> dict:
             "access_token": token,
             "user": UserInfo(id=user_id, email=email, name=name, role=role),
         }
-    finally:
-        await db.close()
 
 
 # ── 로그인 ────────────────────────────────────────────────
 async def login(email: str, password: str) -> dict:
-    db = await get_db()
-    try:
+    async with get_db() as db:
         cursor = await db.execute("SELECT * FROM cb_users WHERE email = ?", (email,))
         row = await cursor.fetchone()
 
@@ -108,8 +107,6 @@ async def login(email: str, password: str) -> dict:
                 role=row["role"],
             ),
         }
-    finally:
-        await db.close()
 
 
 # ── 현재 사용자 가져오기 (Dependency) ─────────────────────
@@ -127,15 +124,12 @@ async def get_current_user(
     except JWTError:
         return None
 
-    db = await get_db()
-    try:
+    async with get_db() as db:
         cursor = await db.execute("SELECT * FROM cb_users WHERE id = ?", (user_id,))
         row = await cursor.fetchone()
         if not row:
             return None
         return UserInfo(id=row["id"], email=row["email"], name=row["name"], role=row["role"])
-    finally:
-        await db.close()
 
 
 async def require_user(
@@ -151,15 +145,12 @@ async def require_user(
     except JWTError:
         raise HTTPException(status_code=401, detail="유효하지 않은 토큰입니다.")
 
-    db = await get_db()
-    try:
+    async with get_db() as db:
         cursor = await db.execute("SELECT * FROM cb_users WHERE id = ?", (user_id,))
         row = await cursor.fetchone()
         if not row:
             raise HTTPException(status_code=401, detail="사용자를 찾을 수 없습니다.")
         return UserInfo(id=row["id"], email=row["email"], name=row["name"], role=row["role"])
-    finally:
-        await db.close()
 
 
 async def require_admin(

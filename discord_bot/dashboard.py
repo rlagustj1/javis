@@ -23,7 +23,7 @@ class DashboardService:
         """서브 서버에서 일정 목록을 가져온다."""
         try:
             async with aiohttp.ClientSession() as session:
-                async with session.get(f"{self.sub_server_url}/get_schedule", timeout=10) as resp:
+                async with session.get(f"{self.sub_server_url}/get_schedule", timeout=aiohttp.ClientTimeout(total=10)) as resp:
                     if resp.status == 200:
                         data = await resp.json()
                         return data.get("schedules", [])

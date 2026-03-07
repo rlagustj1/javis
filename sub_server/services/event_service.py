@@ -8,8 +8,7 @@ from models.classboard_schemas import EventResponse
 
 async def create_event(title: str, description: str, category: str,
                        start_date: str, end_date: str | None, user_id: int) -> EventResponse:
-    db = await get_db()
-    try:
+    async with get_db() as db:
         now = datetime.now().isoformat()
         cursor = await db.execute(
             """INSERT INTO cb_events (title, description, category, start_date, end_date, created_by, created_at)
@@ -22,13 +21,10 @@ async def create_event(title: str, description: str, category: str,
             category=category, start_date=start_date, end_date=end_date,
             created_by=user_id, created_at=now,
         )
-    finally:
-        await db.close()
 
 
 async def get_events(category: str | None = None) -> list[EventResponse]:
-    db = await get_db()
-    try:
+    async with get_db() as db:
         if category:
             cursor = await db.execute(
                 "SELECT * FROM cb_events WHERE category = ? ORDER BY start_date ASC", (category,)
@@ -45,13 +41,10 @@ async def get_events(category: str | None = None) -> list[EventResponse]:
             )
             for r in rows
         ]
-    finally:
-        await db.close()
 
 
 async def get_event(event_id: int) -> EventResponse | None:
-    db = await get_db()
-    try:
+    async with get_db() as db:
         cursor = await db.execute("SELECT * FROM cb_events WHERE id = ?", (event_id,))
         r = await cursor.fetchone()
         if not r:
@@ -62,16 +55,15 @@ async def get_event(event_id: int) -> EventResponse | None:
             end_date=r["end_date"], created_by=r["created_by"],
             created_at=r["created_at"],
         )
-    finally:
-        await db.close()
 
+
+ALLOWED_EVENT_COLUMNS = {"title", "description", "category", "start_date", "end_date"}
 
 async def update_event(event_id: int, **kwargs) -> bool:
-    fields = {k: v for k, v in kwargs.items() if v is not None}
+    fields = {k: v for k, v in kwargs.items() if v is not None and k in ALLOWED_EVENT_COLUMNS}
     if not fields:
         return False
-    db = await get_db()
-    try:
+    async with get_db() as db:
         set_clause = ", ".join(f"{k} = ?" for k in fields)
         values = list(fields.values()) + [event_id]
         cursor = await db.execute(
@@ -79,15 +71,10 @@ async def update_event(event_id: int, **kwargs) -> bool:
         )
         await db.commit()
         return cursor.rowcount > 0
-    finally:
-        await db.close()
 
 
 async def delete_event(event_id: int) -> bool:
-    db = await get_db()
-    try:
+    async with get_db() as db:
         cursor = await db.execute("DELETE FROM cb_events WHERE id = ?", (event_id,))
         await db.commit()
         return cursor.rowcount > 0
-    finally:
-        await db.close()

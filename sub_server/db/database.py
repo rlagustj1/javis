@@ -2,16 +2,21 @@
 Distributed AI Assistant - SQLite Database
 """
 import aiosqlite
+from contextlib import asynccontextmanager
 from config import DB_PATH
 
 DB_FILE = str(DB_PATH)
 
 
-async def get_db() -> aiosqlite.Connection:
-    """데이터베이스 연결을 반환한다."""
+@asynccontextmanager
+async def get_db():
+    """데이터베이스 연결을 관리하는 context manager"""
     db = await aiosqlite.connect(DB_FILE)
     db.row_factory = aiosqlite.Row
-    return db
+    try:
+        yield db
+    finally:
+        await db.close()
 
 
 async def init_db():

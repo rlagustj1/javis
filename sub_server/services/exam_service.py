@@ -7,8 +7,7 @@ from models.classboard_schemas import ExamResponse
 
 
 async def create_exam(exam_type: str, exam_date: str, title: str = "") -> ExamResponse:
-    db = await get_db()
-    try:
+    async with get_db() as db:
         cursor = await db.execute(
             "INSERT INTO cb_exams (exam_type, exam_date, title) VALUES (?, ?, ?)",
             (exam_type, exam_date, title),
@@ -19,13 +18,10 @@ async def create_exam(exam_type: str, exam_date: str, title: str = "") -> ExamRe
             id=cursor.lastrowid, exam_type=exam_type,
             exam_date=exam_date, title=title, d_day=d_day,
         )
-    finally:
-        await db.close()
 
 
 async def get_exams() -> list[ExamResponse]:
-    db = await get_db()
-    try:
+    async with get_db() as db:
         cursor = await db.execute("SELECT * FROM cb_exams ORDER BY exam_date ASC")
         rows = await cursor.fetchall()
         return [
@@ -36,16 +32,15 @@ async def get_exams() -> list[ExamResponse]:
             )
             for r in rows
         ]
-    finally:
-        await db.close()
 
+
+ALLOWED_EXAM_COLUMNS = {"exam_type", "exam_date", "title"}
 
 async def update_exam(exam_id: int, **kwargs) -> bool:
-    fields = {k: v for k, v in kwargs.items() if v is not None}
+    fields = {k: v for k, v in kwargs.items() if v is not None and k in ALLOWED_EXAM_COLUMNS}
     if not fields:
         return False
-    db = await get_db()
-    try:
+    async with get_db() as db:
         set_clause = ", ".join(f"{k} = ?" for k in fields)
         values = list(fields.values()) + [exam_id]
         cursor = await db.execute(
@@ -53,18 +48,13 @@ async def update_exam(exam_id: int, **kwargs) -> bool:
         )
         await db.commit()
         return cursor.rowcount > 0
-    finally:
-        await db.close()
 
 
 async def delete_exam(exam_id: int) -> bool:
-    db = await get_db()
-    try:
+    async with get_db() as db:
         cursor = await db.execute("DELETE FROM cb_exams WHERE id = ?", (exam_id,))
         await db.commit()
         return cursor.rowcount > 0
-    finally:
-        await db.close()
 
 
 def _calc_d_day(date_str: str) -> int:
