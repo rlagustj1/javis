@@ -61,14 +61,19 @@ async def init_db():
             )
         """)
 
-        await db.execute("""
-            CREATE TABLE IF NOT EXISTS cb_suggestions (
-                id         INTEGER PRIMARY KEY AUTOINCREMENT,
-                content    TEXT    NOT NULL,
-                status     TEXT    NOT NULL DEFAULT 'pending',
-                created_at TEXT    NOT NULL
+        # 4. 수업 기록함 (Class Records) 테이블 생성
+        await db.execute('''
+            CREATE TABLE IF NOT EXISTS cb_class_records (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                title TEXT NOT NULL,
+                summary TEXT,
+                mermaid_graph TEXT,
+                highlights TEXT,
+                full_text TEXT NOT NULL,
+                status TEXT NOT NULL DEFAULT '분석중',
+                created_at TEXT NOT NULL
             )
-        """)
+        ''')
 
         await db.execute("""
             CREATE TABLE IF NOT EXISTS cb_materials (

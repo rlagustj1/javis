@@ -14,6 +14,10 @@ _BASE_DIR = Path(__file__).resolve().parent
 SERVER_HOST = os.getenv("SUB_SERVER_HOST") or "127.0.0.1"
 SERVER_PORT = int(os.getenv("SUB_SERVER_PORT") or "8000")
 
+# ── LLM 통신 설정 ──────────────────────────────────────────
+LLM_SERVER_URL = os.getenv("LLM_SERVER_URL") or "http://localhost:11434"
+LLM_MODEL = os.getenv("LLM_MODEL") or "gemma3:4b"  # 텍스트 처리를 위한 LLM 종류 지정
+
 # ── 파일 저장소 ────────────────────────────────────────────
 STORAGE_ROOT = Path(os.getenv("STORAGE_ROOT") or str(_BASE_DIR / "storage"))
 STORAGE_ROOT.mkdir(parents=True, exist_ok=True)

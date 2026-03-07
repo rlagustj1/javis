@@ -6,7 +6,7 @@ import Login from './pages/Login';
 import Home from './pages/Home';
 import CalendarView from './pages/CalendarView';
 import MaterialsView from './pages/MaterialsView';
-import SuggestionsView from './pages/SuggestionsView';
+import ClassRecordsView from './pages/ClassRecordsView';
 
 function App() {
   return (
@@ -18,7 +18,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/calendar" element={<CalendarView />} />
         <Route path="/materials" element={<MaterialsView />} />
-        <Route path="/suggestions" element={<SuggestionsView />} />
+        <Route path="/records" element={<ClassRecordsView />} />
       </Route>
     </Routes>
   );

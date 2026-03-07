@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from db.database import init_db
 from routers import status, files, schedule, search, send, notion
-from routers.classboard import auth, events, suggestions, materials, exams, announcements
+from routers.classboard import auth, events, class_records, materials, exams, announcements
 
 
 @asynccontextmanager
@@ -61,12 +61,9 @@ app.include_router(send.router)
 app.include_router(notion.router)
 
 # ── ClassBoard 라우터 ────────────────────────────────────
-app.include_router(auth.router)
-app.include_router(events.router)
-app.include_router(suggestions.router)
-app.include_router(materials.router)
-app.include_router(exams.router)
-app.include_router(announcements.router)
+app.include_router(events.router, prefix="/api/cb/events", tags=["ClassBoard Events"])
+app.include_router(class_records.router, prefix="/api/cb/records", tags=["ClassBoard Records"])
+app.include_router(materials.router, prefix="/api/cb/materials", tags=["ClassBoard Materials"])
 
 
 @app.get("/", tags=["Root"])

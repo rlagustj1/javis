@@ -8,7 +8,8 @@ const navItems = [
     { path: '/', label: '홈', icon: Home },
     { path: '/calendar', label: '학사일정', icon: Calendar },
     { path: '/materials', label: '자료실', icon: FileText },
-    { path: '/suggestions', label: '건의함', icon: MessageSquare },
+    // { label: '익명 건의함', path: '/suggestions', icon: MessageSquare }, // 삭제
+    { label: '수업 기록', path: '/records', icon: MessageSquare },
 ];
 
 export default function Layout() {

@@ -65,25 +65,26 @@ class EventListResponse(BaseModel):
     events: list[EventResponse] = []
 
 
-# ── 익명 건의함 ───────────────────────────────────────────
-class SuggestionCreate(BaseModel):
-    content: str = Field(..., min_length=1, description="건의 내용")
+# ==========================================
+# 4. 수업 기록 (Class Records)
+# ==========================================
+class ClassRecordBase(BaseModel):
+    title: str
 
+class ClassRecordRequest(ClassRecordBase):
+    full_text: str
 
-class SuggestionStatusUpdate(BaseModel):
-    status: str = Field(..., description="상태: pending/reviewing/done")
-
-
-class SuggestionResponse(BaseModel):
+class ClassRecordResponse(ClassRecordBase):
     id: int
-    content: str
+    summary: Optional[str] = None
+    mermaid_graph: Optional[str] = None
+    highlights: Optional[str] = None
+    full_text: str
     status: str
     created_at: str
 
-
-class SuggestionListResponse(BaseModel):
-    success: bool = True
-    suggestions: list[SuggestionResponse] = []
+    class Config:
+        from_attributes = True
 
 
 # ── 자료실 ────────────────────────────────────────────────
