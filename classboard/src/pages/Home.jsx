@@ -119,17 +119,17 @@ export default function Home() {
                     </div>
                 </div>
 
-                {/* Feature 3: Suggestions */}
-                <Link to="/suggestions" className="md:col-span-2 lg:col-span-1 group apple-card p-8 flex flex-col justify-between !bg-indigo-600 text-white border-none hover:shadow-indigo-500/20 hover:scale-[1.02] active:scale-[0.98]">
+                {/* Feature 3: Class Records */}
+                <Link to="/records" className="md:col-span-2 lg:col-span-1 group apple-card p-8 flex flex-col justify-between !bg-indigo-600 text-white border-none hover:shadow-indigo-500/20 hover:scale-[1.02] active:scale-[0.98]">
                     <div className="flex justify-between items-start">
                         <div className="w-12 h-12 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center">
-                            <MessageSquare size={24} />
+                            <FileText size={24} />
                         </div>
-                        <span className="text-[10px] uppercase font-black tracking-widest text-white/60">Anonymous</span>
+                        <span className="text-[10px] uppercase font-black tracking-widest text-white/60">AI Summary</span>
                     </div>
                     <div>
-                        <h2 className="text-2xl font-bold mb-2">익명 건의함</h2>
-                        <p className="text-white/70 text-sm font-medium">우리반을 위한 소중한 의견을 들려주세요</p>
+                        <h2 className="text-2xl font-bold mb-2">수업 기록</h2>
+                        <p className="text-white/70 text-sm font-medium">AI가 요약해주는 핵심 내용과 마인드맵</p>
                     </div>
                 </Link>
 
