@@ -61,9 +61,12 @@ app.include_router(send.router)
 app.include_router(notion.router)
 
 # ── ClassBoard 라우터 ────────────────────────────────────
-app.include_router(events.router, prefix="/api/cb/events", tags=["ClassBoard Events"])
+app.include_router(auth.router)
+app.include_router(events.router)
 app.include_router(class_records.router, prefix="/api/cb/records", tags=["ClassBoard Records"])
-app.include_router(materials.router, prefix="/api/cb/materials", tags=["ClassBoard Materials"])
+app.include_router(materials.router)
+app.include_router(exams.router)
+app.include_router(announcements.router)
 
 
 @app.get("/", tags=["Root"])
