@@ -28,7 +28,7 @@ export default function ClassRecordsView() {
     const fetchRecords = async () => {
         try {
             setLoading(true);
-            const res = await client.get('/cb/records/');
+            const res = await client.get('/cb/records');
             setRecords(res.data);
         } catch (err) {
             console.error(err);
@@ -46,7 +46,7 @@ export default function ClassRecordsView() {
         }
 
         try {
-            await client.post('/cb/records/', {
+            await client.post('/cb/records', {
                 title: newTitle,
                 full_text: newFullText
             });

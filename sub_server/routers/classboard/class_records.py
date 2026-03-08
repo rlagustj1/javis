@@ -35,9 +35,9 @@ async def create_class_record(
         raise HTTPException(status_code=500, detail=f"수업 기록 생성 실패: {str(e)}")
 
 @router.get("/", response_model=list[ClassRecordResponse])
-async def get_class_records(user: UserInfo = Depends(require_user)):
+async def get_class_records():
     """
-    수업 기록 목록 조회
+    수업 기록 목록 조회 (로그인 불필요)
     """
     try:
         return await class_record_service.get_class_records()
@@ -45,9 +45,9 @@ async def get_class_records(user: UserInfo = Depends(require_user)):
         raise HTTPException(status_code=500, detail=f"목록 조회 실패: {str(e)}")
 
 @router.get("/{record_id}", response_model=ClassRecordResponse)
-async def get_class_record_detail(record_id: int, user: UserInfo = Depends(require_user)):
+async def get_class_record_detail(record_id: int):
     """
-    단일 수업 기록 상세 조회
+    단일 수업 기록 상세 조회 (로그인 불필요)
     """
     record = await class_record_service.get_class_record(record_id)
     if not record:
